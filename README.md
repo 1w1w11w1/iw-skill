@@ -16,7 +16,7 @@ iw-skill/
 
 | Skill | 说明 |
 | :--- | :--- |
-| [`learn`](./skills/learn/SKILL.md) | 从当前会话的纠正、约束与有效做法中提炼可复用的 Rule 或 Skill，先输出提案并经用户确认后再修改配置。 |
+| [`learn`](./skills/learn/SKILL.md) | 从当前会话的纠正与约束中提炼可复用的 Rule 或 Skill，内置全局预算、三层分流（全局 / 项目 / 按需 Skill）与 `prune` 规则瘦身模式；先出提案、确认后再改。 |
 
 ## 使用方式
 
