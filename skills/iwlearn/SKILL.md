@@ -1,51 +1,40 @@
 ---
 name: iwlearn
-description: Distill reusable rules or skills from recent user corrections, constraints, or successful resolutions, and prune/compact bloated rules. Use when the user asks to remember, persist, learn, or slim down rules/skills (e.g. "/iwlearn", "/iwlearn prune", "记下来", "沉淀成规则/skill", "规则瘦身").
+description: 从当前会话的纠正、约束与有效做法中提炼可复用的 Rule 或 Skill，或对膨胀的规则做精简瘦身。用户提到 "/iwlearn"、"/iwlearn prune"、"记下来"、"沉淀成规则/skill"、"规则瘦身" 时使用。
 ---
 
 # iwlearn
 
-Maintain a lean, high-signal set of rules and skills—never let global instructions grow unchecked. Do **not** modify any rule or skill file until the user explicitly approves your proposal.
+只沉淀真正可复用的行为，不让全局规则无节制膨胀。**未得到用户明确批准前，不要修改任何规则或 Skill 文件。**
 
-## Mode Selection
-- **Capture (default)**: Extract reusable behavior from the current conversation.
-- **Prune (`prune` / "规则瘦身" / "精简规则")**: Audit existing global rules to merge, demote, or retire entries.
+## 模式
+- **记录（默认）**：从当前会话提炼值得保留的纠正与做法。
+- **瘦身（`prune` / “规则瘦身”）**：审查现有全局规则，合并、降级或删掉低价值条目。
 
-## 1. Identify What to Learn (Capture)
-1. **Analyze user messages**: Prioritize explicit corrections, constraints, overrides, and rejections (e.g., "no", "instead", "don't do X", "check Y first").
-2. **Isolate the pivotal change**: Compare failed attempts against the resolution that worked to find the exact behavioral shift.
-3. **Apply the global admission gate**: Only propose adding to **global rules** if at least one holds:
-   - The user explicitly asked to persist it globally;
-   - The same mistake happened **2+ times**;
-   - A single slip has severe impact (security boundary, data loss, unwanted external action).
-   Otherwise, route it to project rules, an on-demand skill, or skip it.
-4. **Exit early if nothing new**: If the conversation did not reveal a genuinely reusable behavior or constraint, state that briefly and stop without proposing edits.
+## 1. 提取与准入（记录模式）
+1. **重点看用户纠正**：优先分析“不要”“改成”“不对”“先查 X”这类显式约束。
+2. **定位关键转折**：对比失败做法与最终有效做法，提炼根因习惯，不记单次任务事实。
+3. **入全局门槛**（满足其一才放全局规则，否则下沉到项目规则、Skill 或直接跳过）：
+   - 用户明确要求全局记住；
+   - 同类错误出现 **≥ 2 次**；
+   - 一次失误后果严重（安全越界、丢数据、擅自对外发消息/强推）。
+4. **没新东西就停**：如果本次会话没有可复用的新行为，直接说明并结束，不硬编提案。
 
-## 2. Three-Tier Routing (Keep the Global Tier Tiny)
-1. **Global Rules** (always loaded — *strict budget*): Only cross-project invariants and hard guardrails. Keep under a tight personal budget (~30–50 lines or ~1,500 words, well below the host's hard cap).
-2. **Project Rules** (repo-scoped, e.g. `AGENTS.md`): Repo conventions, paths, commands, and local boundaries.
-3. **Skills** (on-demand, e.g. `skills/<name>/SKILL.md`): Multi-step workflows, checklists, command/flag recipes, and domain runbooks. Only the `description` sits in context until invoked.
+## 2. 三层分流与预算控制
+- **L1 全局规则**（常驻，严格控制）：只放跨项目硬约束，个人软上限约 **30～50 行 / 1500 字**。
+- **L2 项目规则**（如仓库 `AGENTS.md`）：只对该项目有效的约定与边界。
+- **L3 按需 Skill**（`skills/<name>/SKILL.md`）：多步流程、排查清单、模板，平时只占一行 `description`。
+- **防膨胀纪律**：优先合并进现有条目（净增 0 行）；贴近上限时必须**一进一出**（同时提出合并、降级或删除哪条旧规则）。
 
-## 3. Merge, Replace, or Prune (Zero Unchecked Growth)
-- **Merge before appending**: Prefer rewriting an existing line to absorb the lesson (net +0 lines).
-- **One-in, one-out at budget**: When a global rule file is near or over the personal budget (or already near host limits), you must also propose merging, demoting (to project rules or a skill), or deleting an older/lower-value entry before adding a new one.
-- **Create new only when needed**: Create a new file only when no existing rule/skill fits, or when splitting an oversized file.
+## 3. 瘦身清单（`prune` 模式）
+扫描目标规则文件，逐条标出：
+- **保留**：跨项目、仍会真实防错的硬约束；
+- **合并**：语义重复或啰嗦的，压成一句话；
+- **降级**：项目专属迁回仓库规则，操作流程迁进 Skill；
+- **删除**：已过时或模型默认已经能稳定做到的。
 
-## 4. Prune Mode Checklist
-When invoked to slim down existing rules, scan the target rule file and classify each entry as:
-- **Keep**: Active, cross-project guardrail that prevents real recurring mistakes.
-- **Merge / tighten**: Redundant or wordy items that collapse into one crisp line.
-- **Demote**: Project-specific items (move to repo rules) or procedures/templates (move to a skill).
-- **Retire**: Outdated rules or behaviors the model already follows reliably by default.
-
-## 5. Mandatory Proposal Workflow
-Never edit configuration, rule, or skill files immediately.
-
-1. **Inspect host conventions**: Check the host's customization docs (if available) and existing global/workspace rule and skill files (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `SKILL.md`, etc.) for exact paths, frontmatter schema, naming, tone, and limits.
-2. **Draft a concise proposal** containing:
-   - **Mode, tier & target**: Capture vs. Prune, L1/L2/L3 tier, exact file path, and line/byte count before → after.
-   - **Evidence**: Which correction or repeated pattern supports each addition, merge, demotion, or deletion.
-   - **Exact diff / content**: Precise text to add, edit, move, or remove (include net line delta).
-   - **Explicit exclusions**: One-off task facts or trivial preferences intentionally left out.
-3. **Wait for explicit approval**: Present the proposal directly (or via the host's reviewable artifact mechanism if available) and stop. Apply edits only after approval.
-4. **Verify after applying**: Confirm valid Markdown/frontmatter, no duplicate entries, and that the file stayed within budget; report the exact path and net size change.
+## 4. 必须先出提案再修改
+1. 先查看当前 Agent 的规则/Skill 目录规范与已有文件，核对格式、路径和大小限制。
+2. 输出精简提案：模式与层级、目标文件路径、改动前后行数/字节数与净增减、触发证据、精确 diff、明确不写入的噪音。
+3. 停下等用户明确批准（有审阅产物机制时优先用产物）。
+4. 批准后执行修改，校验格式有效且未超出预算，汇报文件路径和净变化。
