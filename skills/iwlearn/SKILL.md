@@ -1,9 +1,9 @@
 ---
-name: learn
-description: Distill reusable rules or skills from recent user corrections, constraints, or successful resolutions, and prune/compact bloated rules. Use when the user asks to remember, persist, learn, or slim down rules/skills (e.g. "/learn", "/learn prune", "记下来", "沉淀成规则/skill", "规则瘦身").
+name: iwlearn
+description: Distill reusable rules or skills from recent user corrections, constraints, or successful resolutions, and prune/compact bloated rules. Use when the user asks to remember, persist, learn, or slim down rules/skills (e.g. "/iwlearn", "/iwlearn prune", "记下来", "沉淀成规则/skill", "规则瘦身").
 ---
 
-# Learn
+# iwlearn
 
 Maintain a lean, high-signal set of rules and skills—never let global instructions grow unchecked. Do **not** modify any rule or skill file until the user explicitly approves your proposal.
 
