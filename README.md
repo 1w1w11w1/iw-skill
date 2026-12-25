@@ -17,7 +17,9 @@ iw-skill/
 └── skills/
     ├── iwlearn/
     │   └── SKILL.md
-    └── iwcut/
+    ├── iwcut/
+    │   └── SKILL.md
+    └── iwnew/
         └── SKILL.md
 ```
 
@@ -27,6 +29,7 @@ iw-skill/
 | :--- | :--- | :--- |
 | [`iwlearn`](./skills/iwlearn/SKILL.md) | 方法类 | 从会话纠正中提炼 Rule / Skill，带入全局门槛、三层分流、预算一进一出与 `prune` 瘦身模式；先出提案、确认后再改。 |
 | [`iwcut`](./skills/iwcut/SKILL.md) | 规则类 | 围绕「有没有更简洁、根因层面上的写法？」这句核心追问，配 3 个事实核查动作砍掉冗余守卫与兼容层。 |
+| [`iwnew`](./skills/iwnew/SKILL.md) | 方法类 | 编写、审查或精简通用 `SKILL.md`，按方法类/规则类控制篇幅、规范触发词与跨 Agent 兼容性。 |
 
 ## 使用方式
 
